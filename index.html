@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LKPD Lingkaran - Sudut Pusat dan Sudut Keliling</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .page-container {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100%;
+        }
+        
+        .content-wrapper {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        .section-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            border: 3px solid #667eea;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .section-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(102, 126, 234, 0.3);
+        }
+        
+        .activity-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 24px;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        .input-field {
+            border: 2px solid #667eea;
+            border-radius: 12px;
+            padding: 12px 16px;
+            width: 100%;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .input-field:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+        
+        .check-answer-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 24px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+        
+        .check-answer-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+        }
+        
+        .check-answer-btn:active {
+            transform: translateY(0);
+        }
+        
+        .feedback {
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 12px;
+            font-weight: 600;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .feedback.correct {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            color: #155724;
+        }
+        
+        .feedback.incorrect {
+            background: #f8d7da;
+            border: 2px solid #dc3545;
+            color: #721c24;
+        }
+        
+        .circle-diagram {
+            margin: 24px auto;
+            display: block;
+        }
+        
+        .angle-label {
+            font-size: 14px;
+            font-weight: 600;
+            fill: #333;
+        }
+        
+        .interactive-point {
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .interactive-point:hover {
+            r: 8;
+            fill: #764ba2;
+        }
+        
+        .conclusion-box {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            border: 3px solid #fdcb6e;
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 16px;
+            font-weight: 600;
+            color: #2d3436;
+        }
+        
+        .table-custom {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .table-custom th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 16px;
+            font-weight: 600;
+            text-align: left;
+        }
+        
+        .table-custom td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #e0e0e0;
+            background: white;
+        }
+        
+        .table-custom tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .header-banner {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 32px;
+            border-radius: 20px;
+            margin-bottom: 32px;
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.3);
+        }
+        
+        .exercise-card {
+            background: white;
+            border: 3px solid #667eea;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .exercise-card:hover {
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.2);
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div class="page-container h-full overflow-auto">
+   <div class="content-wrapper max-w-4xl mx-auto p-8 my-8"><!-- Header -->
+    <div class="header-banner text-center">
+     <h1 class="text-4xl font-bold mb-2" id="worksheet-title">LEMBAR KERJA PESERTA DIDIK (LKPD)</h1>
+     <p class="text-lg mb-3">Disusun oleh: <span class="font-semibold">Khairunnisa, S.Pd</span></p>
+     <h2 class="text-2xl font-semibold mb-4">Sudut Pusat dan Sudut Keliling Lingkaran</h2>
+     <p class="text-xl" id="class-level">Kelas XI</p>
+    </div><!-- Tujuan Pembelajaran -->
+    <div class="section-card">
+     <h3 class="text-2xl font-bold mb-4 text-purple-700">🎯 Tujuan Pembelajaran</h3>
+     <p class="text-lg leading-relaxed" id="learning-objective">Peserta didik mampu mengidentifikasi sudut pusat dan sudut keliling, serta menemukan dan menjelaskan hubungan antara sudut pusat dan sudut keliling melalui kegiatan pengamatan dan eksplorasi pada LKPD (membedakan letak sudut).</p>
+    </div><!-- Kegiatan 1: Mengamati Gambar Sudut -->
+    <div class="section-card">
+     <div class="flex items-center gap-4 mb-6">
+      <div class="activity-number">
+       1
+      </div>
+      <h3 class="text-2xl font-bold text-purple-700" id="activity1-title">Mengamati Gambar Sudut</h3>
+     </div>
+     <p class="text-lg mb-6">Perhatikan gambar lingkaran berikut yang memiliki beberapa sudut:</p>
+     <svg class="circle-diagram" width="400" height="400" viewbox="0 0 400 400"><!-- Lingkaran utama --> <circle cx="200" cy="200" r="150" fill="none" stroke="#667eea" stroke-width="3" /> <!-- Titik pusat O --> <circle cx="200" cy="200" r="5" fill="#764ba2" /> <text x="200" y="185" text-anchor="middle" class="angle-label">
+       O
+      </text> <!-- Titik A (atas) --> <circle cx="200" cy="50" r="6" fill="#e74c3c" class="interactive-point" /> <text x="200" y="35" text-anchor="middle" class="angle-label">
+       A
+      </text> <!-- Titik B (kanan) --> <circle cx="350" cy="200" r="6" fill="#e74c3c" class="interactive-point" /> <text x="370" y="205" text-anchor="middle" class="angle-label">
+       B
+      </text> <!-- Titik C (kiri bawah) --> <circle cx="94" cy="306" r="6" fill="#e74c3c" class="interactive-point" /> <text x="75" y="325" text-anchor="middle" class="angle-label">
+       C
+      </text> <!-- Titik D (kanan bawah) --> <circle cx="306" cy="306" r="6" fill="#e74c3c" class="interactive-point" /> <text x="325" y="325" text-anchor="middle" class="angle-label">
+       D
+      </text> <!-- Sudut Pusat AOB --> <line x1="200" y1="200" x2="200" y2="50" stroke="#27ae60" stroke-width="2" /> <line x1="200" y1="200" x2="350" y2="200" stroke="#27ae60" stroke-width="2" /> <path d="M 200 170 A 30 30 0 0 1 230 200" fill="none" stroke="#27ae60" stroke-width="2" /> <text x="230" y="175" class="angle-label" fill="#27ae60">
+       ∠AOB
+      </text> <!-- Sudut Keliling ACB --> <line x1="94" y1="306" x2="200" y2="50" stroke="#e67e22" stroke-width="2" stroke-dasharray="5,5" /> <line x1="94" y1="306" x2="350" y2="200" stroke="#e67e22" stroke-width="2" stroke-dasharray="5,5" /> <text x="120" y="260" class="angle-label" fill="#e67e22">
+       ∠ACB
+      </text> <!-- Tali busur AB --> <line x1="200" y1="50" x2="350" y2="200" stroke="#3498db" stroke-width="2" stroke-dasharray="8,4" />
+     </svg>
+     <div class="mt-6 p-4 bg-white rounded-lg border-2 border-purple-300">
+      <p class="font-semibold text-lg mb-2">📝 Amati dengan seksama:</p>
+      <ul class="list-disc list-inside space-y-2 text-lg ml-4">
+       <li>Sudut hijau (∠AOB) - titik sudutnya berada di mana?</li>
+       <li>Sudut oranye (∠ACB) - titik sudutnya berada di mana?</li>
+       <li>Apa perbedaan letak kedua sudut tersebut?</li>
+      </ul>
+     </div>
+    </div><!-- Kegiatan 2: Mengidentifikasi Jenis Sudut -->
+    <div class="section-card">
+     <div class="flex items-center gap-4 mb-6">
+      <div class="activity-number">
+       2
+      </div>
+      <h3 class="text-2xl font-bold text-purple-700" id="activity2-title">Mengidentifikasi Jenis Sudut</h3>
+     </div>
+     <p class="text-lg mb-4">Berdasarkan pengamatan Anda, lengkapi tabel berikut dengan menamai sendiri jenis sudut berdasarkan letaknya:</p>
+     <table class="table-custom mt-4">
+      <thead>
+       <tr>
+        <th>Nama Sudut</th>
+        <th>Letak Titik Sudut</th>
+        <th>Jenis Sudut (Isi Sendiri)</th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr>
+        <td>∠AOB</td>
+        <td>Titik O berada di pusat lingkaran</td>
+        <td><input type="text" class="input-field" id="angle-type-1" placeholder="Nama jenis sudut..."></td>
+       </tr>
+       <tr>
+        <td>∠ACB</td>
+        <td>Titik C berada di keliling lingkaran</td>
+        <td><input type="text" class="input-field" id="angle-type-2" placeholder="Nama jenis sudut..."></td>
+       </tr>
+      </tbody>
+     </table><button class="check-answer-btn mt-4" onclick="checkActivity2()">Periksa Jawaban</button>
+     <div id="feedback-activity2"></div>
+     <div class="mt-6 p-4 bg-blue-50 rounded-lg border-2 border-blue-300">
+      <p class="font-semibold text-lg">💡 Petunjuk:</p>
+      <p class="text-lg">Perhatikan dimana letak titik sudutnya! Di pusat atau di keliling lingkaran?</p>
+     </div>
+    </div><!-- Kegiatan 3: Eksplorasi Hubungan Sudut -->
+    <div class="section-card">
+     <div class="flex items-center gap-4 mb-6">
+      <div class="activity-number">
+       3
+      </div>
+      <h3 class="text-2xl font-bold text-purple-700" id="activity3-title">Eksplorasi Hubungan Sudut</h3>
+     </div>
+     <p class="text-lg mb-4">Perhatikan beberapa contoh hubungan sudut pusat dan sudut keliling yang menghadap busur yang sama:</p>
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6"><!-- Contoh 1 -->
+      <div class="bg-white p-4 rounded-lg border-2 border-purple-300">
+       <svg width="250" height="250" viewbox="0 0 250 250"><circle cx="125" cy="125" r="100" fill="none" stroke="#667eea" stroke-width="2" /> <circle cx="125" cy="125" r="4" fill="#764ba2" /> <text x="125" y="115" text-anchor="middle" class="angle-label" font-size="12">
+         O
+        </text> <circle cx="125" cy="25" r="4" fill="#e74c3c" /> <text x="125" y="15" text-anchor="middle" class="angle-label" font-size="12">
+         A
+        </text> <circle cx="225" cy="125" r="4" fill="#e74c3c" /> <text x="240" y="130" text-anchor="middle" class="angle-label" font-size="12">
+         B
+        </text> <circle cx="54.29" cy="195.71" r="4" fill="#e74c3c" /> <text x="35" y="210" text-anchor="middle" class="angle-label" font-size="12">
+         C
+        </text> <line x1="125" y1="125" x2="125" y2="25" stroke="#27ae60" stroke-width="2" /> <line x1="125" y1="125" x2="225" y2="125" stroke="#27ae60" stroke-width="2" /> <line x1="54.29" y1="195.71" x2="125" y2="25" stroke="#e67e22" stroke-width="2" stroke-dasharray="3,3" /> <line x1="54.29" y1="195.71" x2="225" y2="125" stroke="#e67e22" stroke-width="2" stroke-dasharray="3,3" /> <text x="125" y="250" text-anchor="middle" class="angle-label" font-size="14" font-weight="bold">
+         ∠AOB = 90°
+        </text>
+       </svg>
+       <p class="text-center font-semibold mt-2">Sudut Keliling ∠ACB = <input type="number" class="input-field w-20 inline-block" id="explore-1">°</p>
+      </div><!-- Contoh 2 -->
+      <div class="bg-white p-4 rounded-lg border-2 border-purple-300">
+       <svg width="250" height="250" viewbox="0 0 250 250"><circle cx="125" cy="125" r="100" fill="none" stroke="#667eea" stroke-width="2" /> <circle cx="125" cy="125" r="4" fill="#764ba2" /> <text x="125" y="115" text-anchor="middle" class="angle-label" font-size="12">
+         O
+        </text> <circle cx="195.71" cy="54.29" r="4" fill="#e74c3c" /> <text x="210" y="50" text-anchor="middle" class="angle-label" font-size="12">
+         A
+        </text> <circle cx="195.71" cy="195.71" r="4" fill="#e74c3c" /> <text x="210" y="200" text-anchor="middle" class="angle-label" font-size="12">
+         B
+        </text> <circle cx="38.78" cy="78.78" r="4" fill="#e74c3c" /> <text x="20" y="75" text-anchor="middle" class="angle-label" font-size="12">
+         C
+        </text> <line x1="125" y1="125" x2="195.71" y2="54.29" stroke="#27ae60" stroke-width="2" /> <line x1="125" y1="125" x2="195.71" y2="195.71" stroke="#27ae60" stroke-width="2" /> <line x1="38.78" y1="78.78" x2="195.71" y2="54.29" stroke="#e67e22" stroke-width="2" stroke-dasharray="3,3" /> <line x1="38.78" y1="78.78" x2="195.71" y2="195.71" stroke="#e67e22" stroke-width="2" stroke-dasharray="3,3" /> <text x="125" y="250" text-anchor="middle" class="angle-label" font-size="14" font-weight="bold">
+         ∠AOB = 120°
+        </text>
+       </svg>
+       <p class="text-center font-semibold mt-2">Sudut Keliling ∠ACB = <input type="number" class="input-field w-20 inline-block" id="explore-2">°</p>
+      </div><!-- Contoh 3 -->
+      <div class="bg-white p-4 rounded-lg border-2 border-purple-300">
+       <svg width="250" height="250" viewbox="0 0 250 250"><circle cx="125" cy="125" r="100" fill="none" stroke="#667eea" stroke-width="2" /> <circle cx="125" cy="125" r="4" fill="#764ba2" /> <text x="125" y="115" text-anchor="middle" class="angle-label" font-size="12">
+         O
+        </text> <circle cx="125" cy="25" r="4" fill="#e74c3c" /> <text x="125" y="15" text-anchor="middle" class="angle-label" font-size="12">
+         A
+        </text> <circle cx="54.29" cy="195.71" r="4" fill="#e74c3c" /> <text x="35" y="205" text-anchor="middle" class="angle-label" font-size="12">
+         B
+        </text> <circle cx="211.22" cy="171.22" r="4" fill="#e74c3c" /> <text x="228" y="175" text-anchor="middle" class="angle-label" font-size="12">
+         C
+        </text> <line x1="125" y1="125" x2="125" y2="25" stroke="#27ae60" stroke-width="2" /> <line x1="125" y1="125" x2="54.29" y2="195.71" stroke="#27ae60" stroke-width="2" /> <line x1="211.22" y1="171.22" x2="125" y2="25" stroke="#e67e22" stroke-width="2" stroke-dasharray="3,3" /> <line x1="211.22" y1="171.22" x2="54.29" y2="195.71" stroke="#e67e22" stroke-width="2" stroke-dasharray="3,3" /> <text x="125" y="250" text-anchor="middle" class="angle-label" font-size="14" font-weight="bold">
+         ∠AOB = 140°
+        </text>
+       </svg>
+       <p class="text-center font-semibold mt-2">Sudut Keliling ∠ACB = <input type="number" class="input-field w-20 inline-block" id="explore-3">°</p>
+      </div><!-- Contoh 4 -->
+      <div class="bg-white p-4 rounded-lg border-2 border-purple-300">
+       <svg width="250" height="250" viewbox="0 0 250 250"><circle cx="125" cy="125" r="100" fill="none" stroke="#667eea" stroke-width="2" /> <circle cx="125" cy="125" r="4" fill="#764ba2" /> <text x="125" y="115" text-anchor="middle" class="angle-label" font-size="12">
+         O
+        </text> <circle cx="225" cy="125" r="4" fill="#e74c3c" /> <text x="240" y="130" text-anchor="middle" class="angle-label" font-size="12">
+         A
+        </text> <circle cx="125" cy="225" r="4" fill="#e74c3c" /> <text x="125" y="245" text-anchor="middle" class="angle-label" font-size="12">
+         B
+        </text> <circle cx="38.78" cy="78.78" r="4" fill="#e74c3c" /> <text x="20" y="75" text-anchor="middle" class="angle-label" font-size="12">
+         C
+        </text> <line x1="125" y1="125" x2="225" y2="125" stroke="#27ae60" stroke-width="2" /> <line x1="125" y1="125" x2="125" y2="225" stroke="#27ae60" stroke-width="2" /> <line x1="38.78" y1="78.78" x2="225" y2="125" stroke="#e67e22" stroke-width="2" stroke-dasharray="3,3" /> <line x1="38.78" y1="78.78" x2="125" y2="225" stroke="#e67e22" stroke-width="2" stroke-dasharray="3,3" /> <text x="125" y="250" text-anchor="middle" class="angle-label" font-size="14" font-weight="bold">
+         ∠AOB = 80°
+        </text>
+       </svg>
+       <p class="text-center font-semibold mt-2">Sudut Keliling ∠ACB = <input type="number" class="input-field w-20 inline-block" id="explore-4">°</p>
+      </div>
+     </div><button class="check-answer-btn mt-6" onclick="checkActivity3()">Periksa Jawaban</button>
+     <div id="feedback-activity3"></div>
+     <div class="mt-6 p-4 bg-blue-50 rounded-lg border-2 border-blue-400">
+      <p class="font-semibold text-lg mb-2">📐 Petunjuk Pengukuran:</p>
+      <ul class="list-disc list-inside space-y-2 text-base ml-4">
+       <li><strong>Cara Manual:</strong> Gambar kembali lingkaran di atas pada kertas, lalu gunakan <strong>busur derajat</strong> untuk mengukur besar sudut keliling yang diminta.</li>
+       <li><strong>Cara Digital:</strong> Gunakan aplikasi <strong>GeoGebra</strong> untuk menggambar lingkaran, sudut pusat, dan sudut keliling, kemudian ukur besar sudutnya secara otomatis.</li>
+      </ul>
+     </div>
+     <div class="mt-4 p-4 bg-yellow-50 rounded-lg border-2 border-yellow-400">
+      <p class="font-semibold text-lg mb-2">🔍 Temukan Polanya!</p>
+      <p class="text-lg">Setelah mengukur keempat sudut keliling, apa hubungan antara besar sudut pusat dengan sudut keliling yang menghadap busur yang sama?</p><textarea class="input-field mt-3" rows="3" id="pattern-discovery" placeholder="Tuliskan pola yang Anda temukan..."></textarea>
+     </div>
+    </div><!-- Kegiatan 4: Menalar dan Menyimpulkan -->
+    <div class="section-card">
+     <div class="flex items-center gap-4 mb-6">
+      <div class="activity-number">
+       4
+      </div>
+      <h3 class="text-2xl font-bold text-purple-700" id="activity4-title">Menalar dan Menyimpulkan</h3>
+     </div>
+     <p class="text-lg mb-4">Berdasarkan eksplorasi yang telah Anda lakukan, lengkapi kesimpulan berikut:</p>
+     <div class="bg-white p-6 rounded-lg border-2 border-purple-300">
+      <p class="text-lg font-semibold mb-4">Lengkapi pernyataan berikut:</p>
+      <div class="space-y-6">
+       <div>
+        <p class="text-lg mb-2">1. Sudut yang titik sudutnya terletak di <span class="font-bold text-purple-700">pusat lingkaran</span> disebut:</p><input type="text" class="input-field" id="conclusion-1" placeholder="Jawaban Anda...">
+       </div>
+       <div>
+        <p class="text-lg mb-2">2. Sudut yang titik sudutnya terletak di <span class="font-bold text-purple-700">keliling lingkaran</span> disebut:</p><input type="text" class="input-field" id="conclusion-2" placeholder="Jawaban Anda...">
+       </div>
+       <div>
+        <p class="text-lg mb-2">3. Besar sudut keliling adalah <input type="text" class="input-field w-32 inline-block mx-2" id="conclusion-3" placeholder="..."> kali besar sudut pusat yang menghadap busur yang sama.</p>
+       </div>
+       <div>
+        <p class="text-lg mb-2">4. Jika besar sudut pusat = α, maka besar sudut keliling =</p><input type="text" class="input-field" id="conclusion-4" placeholder="Tuliskan dalam bentuk α...">
+       </div>
+      </div><button class="check-answer-btn mt-6" onclick="checkActivity4()">Periksa Kesimpulan</button>
+      <div id="feedback-activity4"></div>
+     </div>
+     <div class="conclusion-box mt-6">
+      <p class="text-xl font-bold mb-3">📌 KESIMPULAN PENTING:</p>
+      <p class="text-lg">Sudut keliling yang menghadap busur yang sama dengan sudut pusat memiliki besar <span class="font-bold">setengah</span> dari besar sudut pusat tersebut.</p>
+      <p class="text-lg mt-2">Rumus: <span class="font-bold text-2xl">∠Keliling = ½ × ∠Pusat</span></p>
+     </div>
+    </div><!-- Latihan Soal -->
+    <div class="section-card">
+     <h3 class="text-2xl font-bold mb-6 text-purple-700">📝 Latihan Soal</h3><!-- Soal 1 -->
+     <div class="exercise-card">
+      <p class="text-lg font-semibold mb-3">Soal 1:</p>
+      <p class="text-lg mb-4">Perhatikan gambar lingkaran berikut!</p>
+      <svg width="300" height="300" viewbox="0 0 300 300" class="mx-auto mb-4"><circle cx="150" cy="150" r="120" fill="none" stroke="#667eea" stroke-width="3" /> <circle cx="150" cy="150" r="5" fill="#764ba2" /> <text x="150" y="135" text-anchor="middle" class="angle-label" font-size="14">
+        O
+       </text> <circle cx="150" cy="30" r="5" fill="#e74c3c" /> <text x="150" y="20" text-anchor="middle" class="angle-label" font-size="14">
+        A
+       </text> <circle cx="255.43" cy="186.96" r="5" fill="#e74c3c" /> <text x="275" y="190" text-anchor="middle" class="angle-label" font-size="14">
+        B
+       </text> <circle cx="50" cy="100" r="5" fill="#e74c3c" /> <text x="35" y="95" text-anchor="middle" class="angle-label" font-size="14">
+        C
+       </text> <line x1="150" y1="150" x2="150" y2="30" stroke="#27ae60" stroke-width="2" /> <line x1="150" y1="150" x2="255.43" y2="186.96" stroke="#27ae60" stroke-width="2" /> <line x1="50" y1="100" x2="150" y2="30" stroke="#e67e22" stroke-width="2" stroke-dasharray="4,4" /> <line x1="50" y1="100" x2="255.43" y2="186.96" stroke="#e67e22" stroke-width="2" stroke-dasharray="4,4" /> <text x="170" y="110" class="angle-label" fill="#27ae60" font-size="16" font-weight="bold">
+        80°
+       </text> <text x="70" y="130" class="angle-label" fill="#e67e22" font-size="16" font-weight="bold">
+        ?
+       </text>
+      </svg>
+      <p class="text-lg mb-4">Diketahui sudut pusat ∠AOB = 80°. Sudut keliling ∠ACB yang menghadap busur yang sama dengan sudut AOB adalah...</p>
+      <div class="flex items-center gap-3"><input type="number" class="input-field w-32" id="exercise-1" placeholder="..."> <span class="text-lg font-semibold">°</span>
+      </div><button class="check-answer-btn mt-3" onclick="checkExercise1()">Periksa</button>
+      <div id="feedback-exercise-1"></div>
+     </div><!-- Soal 2 -->
+     <div class="exercise-card">
+      <p class="text-lg font-semibold mb-3">Soal 2:</p>
+      <p class="text-lg mb-4">Perhatikan gambar lingkaran berikut!</p>
+      <svg width="300" height="300" viewbox="0 0 300 300" class="mx-auto mb-4"><circle cx="150" cy="150" r="120" fill="none" stroke="#667eea" stroke-width="3" /> <circle cx="150" cy="150" r="5" fill="#764ba2" /> <text x="150" y="135" text-anchor="middle" class="angle-label" font-size="14">
+        O
+       </text> <circle cx="210" cy="50" r="5" fill="#e74c3c" /> <text x="220" y="45" text-anchor="middle" class="angle-label" font-size="14">
+        P
+       </text> <circle cx="90" cy="250" r="5" fill="#e74c3c" /> <text x="75" y="265" text-anchor="middle" class="angle-label" font-size="14">
+        R
+       </text> <circle cx="270" cy="150" r="5" fill="#e74c3c" /> <text x="290" y="155" text-anchor="middle" class="angle-label" font-size="14">
+        Q
+       </text> <line x1="150" y1="150" x2="210" y2="50" stroke="#27ae60" stroke-width="2" /> <line x1="150" y1="150" x2="90" y2="250" stroke="#27ae60" stroke-width="2" /> <line x1="270" y1="150" x2="210" y2="50" stroke="#e67e22" stroke-width="2" stroke-dasharray="4,4" /> <line x1="270" y1="150" x2="90" y2="250" stroke="#e67e22" stroke-width="2" stroke-dasharray="4,4" /> <text x="135" y="120" class="angle-label" fill="#27ae60" font-size="16" font-weight="bold">
+        ?
+       </text> <text x="235" y="135" class="angle-label" fill="#e67e22" font-size="16" font-weight="bold">
+        35°
+       </text>
+      </svg>
+      <p class="text-lg mb-4">Jika sudut keliling ∠PQR = 35°, maka besar sudut pusat ∠POR yang menghadap busur yang sama adalah...</p>
+      <div class="flex items-center gap-3"><input type="number" class="input-field w-32" id="exercise-2" placeholder="..."> <span class="text-lg font-semibold">°</span>
+      </div><button class="check-answer-btn mt-3" onclick="checkExercise2()">Periksa</button>
+      <div id="feedback-exercise-2"></div>
+     </div><!-- Soal 3 -->
+     <div class="exercise-card">
+      <p class="text-lg font-semibold mb-3">Soal 3:</p>
+      <p class="text-lg mb-4">Perhatikan gambar lingkaran berikut!</p>
+      <svg width="300" height="300" viewbox="0 0 300 300" class="mx-auto mb-4"><circle cx="150" cy="150" r="120" fill="none" stroke="#667eea" stroke-width="3" /> <circle cx="150" cy="150" r="5" fill="#764ba2" /> <text x="150" y="135" text-anchor="middle" class="angle-label" font-size="14">
+        O
+       </text> <circle cx="150" cy="30" r="5" fill="#e74c3c" /> <text x="150" y="20" text-anchor="middle" class="angle-label" font-size="14">
+        A
+       </text> <circle cx="270" cy="150" r="5" fill="#e74c3c" /> <text x="290" y="155" text-anchor="middle" class="angle-label" font-size="14">
+        B
+       </text> <circle cx="45.36" cy="215.36" r="5" fill="#e74c3c" /> <text x="25" y="225" text-anchor="middle" class="angle-label" font-size="14">
+        C
+       </text> <line x1="150" y1="150" x2="150" y2="30" stroke="#27ae60" stroke-width="2" /> <line x1="150" y1="150" x2="270" y2="150" stroke="#27ae60" stroke-width="2" /> <line x1="45.36" y1="215.36" x2="150" y2="30" stroke="#e67e22" stroke-width="2" stroke-dasharray="4,4" /> <line x1="45.36" y1="215.36" x2="270" y2="150" stroke="#e67e22" stroke-width="2" stroke-dasharray="4,4" /> <text x="180" y="110" class="angle-label" fill="#27ae60" font-size="16" font-weight="bold">
+        3x°
+       </text> <text x="60" y="175" class="angle-label" fill="#e67e22" font-size="15" font-weight="bold">
+        (x+20)°
+       </text>
+      </svg>
+      <p class="text-lg mb-4">Perhatikan gambar lingkaran dengan pusat O. Jika ∠AOB = 3x° dan ∠ACB = (x + 20)°, tentukan nilai x!</p>
+      <div class="flex items-center gap-3"><span class="text-lg">x =</span> <input type="number" class="input-field w-32" id="exercise-3" placeholder="..."> <span class="text-lg font-semibold">°</span>
+      </div><button class="check-answer-btn mt-3" onclick="checkExercise3()">Periksa</button>
+      <div id="feedback-exercise-3"></div>
+      <div class="mt-4 p-3 bg-blue-50 rounded-lg">
+       <p class="text-sm"><strong>Petunjuk:</strong> Gunakan hubungan ∠ACB = ½ × ∠AOB</p>
+      </div>
+     </div>
+    </div><!-- Footer -->
+    <div class="mt-8 p-6 bg-gradient-to-r from-purple-100 to-blue-100 rounded-lg text-center">
+     <p class="text-lg font-semibold">🎉 Selamat! Anda telah menyelesaikan LKPD ini!</p>
+     <p class="text-base mt-2">Pastikan Anda memahami konsep sudut pusat dan sudut keliling dengan baik.</p>
+    </div>
+   </div>
+  </div>
+  <script>
+        const defaultConfig = {
+            worksheet_title: "LEMBAR KERJA PESERTA DIDIK (LKPD)",
+            class_level: "Kelas XI",
+            learning_objective: "Peserta didik mampu mengidentifikasi sudut pusat dan sudut keliling, serta menemukan dan menjelaskan hubungan antara sudut pusat dan sudut keliling melalui kegiatan pengamatan dan eksplorasi pada LKPD (membedakan letak sudut).",
+            activity1_title: "Mengamati Gambar Sudut",
+            activity2_title: "Mengidentifikasi Jenis Sudut",
+            activity3_title: "Eksplorasi Hubungan Sudut",
+            activity4_title: "Menalar dan Menyimpulkan",
+            primary_color: "#667eea",
+            secondary_color: "#764ba2",
+            accent_color: "#e74c3c",
+            text_color: "#2d3436",
+            background_color: "#ffffff"
+        };
+
+        async function onConfigChange(config) {
+            document.getElementById('worksheet-title').textContent = config.worksheet_title || defaultConfig.worksheet_title;
+            document.getElementById('class-level').textContent = config.class_level || defaultConfig.class_level;
+            document.getElementById('learning-objective').textContent = config.learning_objective || defaultConfig.learning_objective;
+            document.getElementById('activity1-title').textContent = config.activity1_title || defaultConfig.activity1_title;
+            document.getElementById('activity2-title').textContent = config.activity2_title || defaultConfig.activity2_title;
+            document.getElementById('activity3-title').textContent = config.activity3_title || defaultConfig.activity3_title;
+            document.getElementById('activity4-title').textContent = config.activity4_title || defaultConfig.activity4_title;
+        }
+
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            };
+        }
+
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ["worksheet_title", config.worksheet_title || defaultConfig.worksheet_title],
+                ["class_level", config.class_level || defaultConfig.class_level],
+                ["learning_objective", config.learning_objective || defaultConfig.learning_objective],
+                ["activity1_title", config.activity1_title || defaultConfig.activity1_title],
+                ["activity2_title", config.activity2_title || defaultConfig.activity2_title],
+                ["activity3_title", config.activity3_title || defaultConfig.activity3_title],
+                ["activity4_title", config.activity4_title || defaultConfig.activity4_title]
+            ]);
+        }
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities,
+                mapToEditPanelValues
+            });
+        }
+
+        function showFeedback(elementId, isCorrect, message) {
+            const feedbackDiv = document.getElementById(elementId);
+            feedbackDiv.innerHTML = `<div class="feedback ${isCorrect ? 'correct' : 'incorrect'}">${message}</div>`;
+        }
+
+        function checkActivity2() {
+            const answer1 = document.getElementById('angle-type-1').value.trim().toLowerCase();
+            const answer2 = document.getElementById('angle-type-2').value.trim().toLowerCase();
+            
+            const isCorrect1 = answer1.includes('pusat') || answer1.includes('central');
+            const isCorrect2 = answer2.includes('keliling') || answer2.includes('inscribed');
+            
+            if (isCorrect1 && isCorrect2) {
+                showFeedback('feedback-activity2', true, '✅ Benar! Sudut yang titik sudutnya di pusat lingkaran disebut SUDUT PUSAT, dan sudut yang titik sudutnya di keliling lingkaran disebut SUDUT KELILING.');
+            } else {
+                showFeedback('feedback-activity2', false, '❌ Coba perhatikan lagi letak titik sudut masing-masing. Dimana letak titik O? Dimana letak titik C?');
+            }
+        }
+
+        function checkActivity3() {
+            const answer1 = parseFloat(document.getElementById('explore-1').value);
+            const answer2 = parseFloat(document.getElementById('explore-2').value);
+            const answer3 = parseFloat(document.getElementById('explore-3').value);
+            const answer4 = parseFloat(document.getElementById('explore-4').value);
+            
+            const correct1 = answer1 === 45;
+            const correct2 = answer2 === 60;
+            const correct3 = answer3 === 70;
+            const correct4 = answer4 === 40;
+            
+            if (correct1 && correct2 && correct3 && correct4) {
+                showFeedback('feedback-activity3', true, '✅ Sempurna! Anda telah menemukan polanya: Sudut keliling = ½ × Sudut pusat');
+            } else {
+                let wrongAnswers = [];
+                if (!correct1) wrongAnswers.push('1');
+                if (!correct2) wrongAnswers.push('2');
+                if (!correct3) wrongAnswers.push('3');
+                if (!correct4) wrongAnswers.push('4');
+                showFeedback('feedback-activity3', false, `❌ Masih ada yang kurang tepat pada contoh: ${wrongAnswers.join(', ')}. Perhatikan: setiap sudut keliling bernilai setengah dari sudut pusatnya!`);
+            }
+        }
+
+        function checkActivity4() {
+            const answer1 = document.getElementById('conclusion-1').value.trim().toLowerCase();
+            const answer2 = document.getElementById('conclusion-2').value.trim().toLowerCase();
+            const answer3 = document.getElementById('conclusion-3').value.trim().toLowerCase();
+            const answer4 = document.getElementById('conclusion-4').value.trim().toLowerCase();
+            
+            const correct1 = answer1.includes('pusat') || answer1.includes('central');
+            const correct2 = answer2.includes('keliling') || answer2.includes('inscribed');
+            const correct3 = answer3.includes('1/2') || answer3.includes('setengah') || answer3.includes('½');
+            const correct4 = answer4.includes('1/2') || answer4.includes('½') || answer4.includes('0.5');
+            
+            if (correct1 && correct2 && correct3 && correct4) {
+                showFeedback('feedback-activity4', true, '✅ Luar biasa! Kesimpulan Anda sudah sempurna! Anda telah memahami hubungan antara sudut pusat dan sudut keliling.');
+            } else {
+                showFeedback('feedback-activity4', false, '�� Masih ada yang perlu diperbaiki. Ingat: sudut keliling = ½ × sudut pusat!');
+            }
+        }
+
+        function checkExercise1() {
+            const answer = parseFloat(document.getElementById('exercise-1').value);
+            if (answer === 40) {
+                showFeedback('feedback-exercise-1', true, '✅ Benar! Sudut keliling = ½ × 80° = 40°');
+            } else {
+                showFeedback('feedback-exercise-1', false, '❌ Belum tepat. Gunakan rumus: Sudut keliling = ½ × Sudut pusat');
+            }
+        }
+
+        function checkExercise2() {
+            const answer = parseFloat(document.getElementById('exercise-2').value);
+            if (answer === 70) {
+                showFeedback('feedback-exercise-2', true, '✅ Benar! Sudut pusat = 2 × 35° = 70°');
+            } else {
+                showFeedback('feedback-exercise-2', false, '❌ Belum tepat. Ingat: Sudut pusat = 2 × Sudut keliling');
+            }
+        }
+
+        function checkExercise3() {
+            const answer = parseFloat(document.getElementById('exercise-3').value);
+            if (answer === 40) {
+                showFeedback('feedback-exercise-3', true, '✅ Benar! Dengan menggunakan ∠ACB = ½ × ∠AOB, maka (x + 20) = ½ × 3x, sehingga x = 40°');
+            } else {
+                showFeedback('feedback-exercise-3', false, '❌ Belum tepat. Buat persamaan: (x + 20) = ½ × 3x, lalu selesaikan!');
+            }
+        }
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ba067c48520aeb9',t:'MTc2Nzc1NjkyOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+    
+  </body>
+  
+</html>
